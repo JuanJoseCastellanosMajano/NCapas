@@ -1,0 +1,281 @@
+{
+  "info": {
+    "name": "Labo3_NCapas - Censo de Hyrule ",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. CREATE SPECIMEN",
+      "item": [
+        {
+          "name": "Crear Bokoblin",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bokoblin\",\n  \"region\": \"Praderas de Hyrule\",\n  \"dangerLevel\": 7,\n  \"isFriendly\": false\n}"
+            },
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"]}
+          }
+        },
+        {
+          "name": "Crear Lizalfos",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Lizalfos\",\n  \"region\": \"Montañas Hebra\",\n  \"dangerLevel\": 9,\n  \"isFriendly\": false\n}"
+            },
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"]}
+          }
+        },
+        {
+          "name": "Crear Kolog",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kolog\",\n  \"region\": \"Bosque de los Kolog\",\n  \"dangerLevel\": 1,\n  \"isFriendly\": true\n}"
+            },
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"]}
+          }
+        },
+        {
+          "name": "Crear Lynel",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Lynel\",\n  \"region\": \"Llanuras de Tabanta\",\n  \"dangerLevel\": 10,\n  \"isFriendly\": false\n}"
+            },
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"]}
+          }
+        },
+        {
+          "name": "Crear Viajero Hylian",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Viajero Hylian\",\n  \"region\": \"Pueblo Hatelia\",\n  \"dangerLevel\": 0,\n  \"isFriendly\": true\n}"
+            },
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. GET ALL SPECIMENS",
+      "item": [
+        {
+          "name": "Paginación por defecto (page=0, size=10, sort by name ASC)",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens?page=0&size=10", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
+          }
+        },
+        {
+          "name": "Primera página con 3 elementos",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens?page=0&size=3", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "3"}]}
+          }
+        },
+        {
+          "name": "Segunda página con 2 elementos",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens?page=1&size=2", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"], "query": [{"key": "page", "value": "1"}, {"key": "size", "value": "2"}]}
+          }
+        },
+        {
+          "name": "Ordenar por dangerLevel DESC (mayor peligro primero)",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens?page=0&size=10&sortBy=dangerLevel&sortOrder=DESC", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}, {"key": "sortBy", "value": "dangerLevel"}, {"key": "sortOrder", "value": "DESC"}]}
+          }
+        },
+        {
+          "name": "Ordenar por name DESC",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens?page=0&size=10&sortBy=name&sortOrder=DESC", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}, {"key": "sortBy", "value": "name"}, {"key": "sortOrder", "value": "DESC"}]}
+          }
+        },
+        {
+          "name": "Ordenar por region ASC",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens?page=0&size=10&sortBy=region&sortOrder=ASC", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}, {"key": "sortBy", "value": "region"}, {"key": "sortOrder", "value": "ASC"}]}
+          }
+        },
+        {
+          "name": "Ordenar por isFriendly DESC",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens?page=0&size=10&sortBy=isFriendly&sortOrder=DESC", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}, {"key": "sortBy", "value": "isFriendly"}, {"key": "sortOrder", "value": "DESC"}]}
+          }
+        },
+        {
+          "name": "Página fuera de rango",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens?page=100&size=10", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"], "query": [{"key": "page", "value": "100"}, {"key": "size", "value": "10"}]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. GET SPECIMEN BY ID",
+      "item": [
+        {
+          "name": "Obtener por ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens/{{specimen_id}}", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens", "{{specimen_id}}"]}
+          }
+        },
+        {
+          "name": "Obtener por ID - Error 404",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens/123e4567-e89b-12d3-a456-426614174000", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens", "123e4567-e89b-12d3-a456-426614174000"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. UPDATE SPECIMEN",
+      "item": [
+        {
+          "name": "Actualización completa",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bokoblin Azul\",\n  \"region\": \"Montañas Hebra\",\n  \"dangerLevel\": 8,\n  \"isFriendly\": false\n}"
+            },
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens/{{specimen_id}}", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens", "{{specimen_id}}"]}
+          }
+        },
+        {
+          "name": "Actualización parcial - Solo nombre",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bokoblin Dorado\"\n}"
+            },
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens/{{specimen_id}}", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens", "{{specimen_id}}"]}
+          }
+        },
+        {
+          "name": "Actualizar especimen no existente",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test\",\n  \"region\": \"Test\",\n  \"dangerLevel\": 5,\n  \"isFriendly\": true\n}"
+            },
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens/123e4567-e89b-12d3-a456-426614174000", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens", "123e4567-e89b-12d3-a456-426614174000"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. DELETE SPECIMEN",
+      "item": [
+        {
+          "name": "Eliminar por ID",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens/{{specimen_id}}", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens", "{{specimen_id}}"]}
+          }
+        },
+        {
+          "name": "Eliminar especimen no existente",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens/123e4567-e89b-12d3-a456-426614174000", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens", "123e4567-e89b-12d3-a456-426614174000"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. VALIDATION ERRORS",
+      "item": [
+        {
+          "name": "Error - Nombre vacío",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"region\": \"Praderas de Hyrule\",\n  \"dangerLevel\": 7,\n  \"isFriendly\": false\n}"
+            },
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"]}
+          }
+        },
+        {
+          "name": "Error - Región vacía",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Chuchu\",\n  \"region\": \"\",\n  \"dangerLevel\": 5,\n  \"isFriendly\": false\n}"
+            },
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"]}
+          }
+        },
+        {
+          "name": "Error - Nulo",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Chuchu\",\n  \"region\": \"Lago Akkala\",\n  \"isFriendly\": false\n}"
+            },
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"]}
+          }
+        },
+        {
+          "name": "Error - Negativo",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Keese\",\n  \"region\": \"Cañón de Gerudo\",\n  \"dangerLevel\": -5,\n  \"isFriendly\": false\n}"
+            },
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"]}
+          }
+        },
+        {
+          "name": "Error - isFriendly nulo",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Moblin\",\n  \"region\": \"Valle de Eldin\",\n  \"dangerLevel\": 8\n}"
+            },
+            "url": {"raw": "http://localhost:8080/sheikah-register/api/v1/specimens", "host": ["localhost"], "port": "8080", "path": ["sheikah-register", "api", "v1", "specimens"]}
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "specimen_id", "value": "", "type": "string"}
+  ]
+}
